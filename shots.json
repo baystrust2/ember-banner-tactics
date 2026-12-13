@@ -1,0 +1,6 @@
+[
+  { "name": "1-cover-battle.jpg", "query": "?shot=cover" },
+  { "name": "2-range-forecast.jpg", "query": "?shot=range" },
+  { "name": "3-campaign-map.jpg", "query": "?shot=campaign" },
+  { "name": "4-victory.jpg", "query": "?shot=victory" }
+]

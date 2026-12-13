@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ember Banner Tactics — 24 Maps, 12 Classes, 40 Skills</title>
+<link rel="stylesheet" href="./style.css">
+</head>
+<body>
+<header id="topbar">
+  <div class="brand">⚔ Ember Banner Tactics</div>
+  <div id="chapter-title">A 24-chapter turn-based tactics campaign</div>
+  <div id="objective">Grid tactics: move, strike, seize, survive</div>
+  <div class="top-right"><span id="round-label">Round 1</span><span id="army-counts"></span></div>
+</header>
+
+<section id="screen-title" class="screen">
+  <h1>Ember Banner Tactics</h1>
+  <p class="tagline">24 campaign maps · 12 unit classes · 24 promotions · 40 skills · 5 objective types</p>
+  <p class="story">The Ashen Court burned the capital and scattered its garrisons across a broken land.
+  You command the Ember Company — fourteen named soldiers, one banner, and twenty-four battlefields
+  between the mill road and the Ember Throne. Every unit acts in initiative order, fastest first.
+  Position on high ground, use forests as cover, watch the weapon triangle, and keep the Bannerlord alive.</p>
+  <div class="title-controls">
+    <label>Difficulty
+      <select id="difficulty">
+        <option value="story">Story — gentler foes</option>
+        <option value="normal" selected>Normal — the intended war</option>
+        <option value="hard">Hard — veteran enemies</option>
+      </select>
+    </label>
+    <label class="check"><input type="checkbox" id="permadeath" checked> Permadeath (fallen soldiers do not return)</label>
+    <button id="new-campaign-btn" class="primary">⚔ Begin the campaign</button>
+    <button id="continue-btn">Continue saved campaign</button>
+  </div>
+  <div class="howto">
+    <h2>How to play</h2>
+    <ul>
+      <li><b>Turn order:</b> units act fastest-first each round; the bar under the board shows the queue, gold ring = active unit.</li>
+      <li><b>Move &amp; strike:</b> click a blue tile to move, then attack (red tiles are in range), heal, use an item, visit a village, open a chest or door, or wait.</li>
+      <li><b>Forecasts:</b> every attack previews damage, hit and crit — with each modifier named, so a miss always explains itself.</li>
+      <li><b>Terrain:</b> forests and forts give cover, hills and mountains give high-ground bonuses, rivers block all but fliers.</li>
+      <li><b>Weapon triangle:</b> sword beats axe, axe beats lance, lance beats sword. Bows deal triple damage to fliers.</li>
+      <li><b>Grow:</b> earn XP, level up, and promote at level 10 into one of two advanced classes with a new skill.</li>
+      <li><b>Keys:</b> arrows/WASD move the cursor, Enter confirms, Esc cancels, Space waits, H help, M mute.</li>
+    </ul>
+  </div>
+</section>
+
+<section id="screen-campaign" class="screen hidden">
+  <h2>The Campaign — 24 chapters</h2>
+  <p id="campaign-summary"></p>
+  <div class="campaign-layout">
+    <div id="campaign-map"></div>
+    <aside>
+      <h3>The Ember Company</h3>
+      <div id="roster-list"></div>
+      <button id="to-title-btn">Back to title</button>
+    </aside>
+  </div>
+</section>
+
+<section id="screen-battle" class="screen hidden">
+  <div class="battle-layout">
+    <div class="board-wrap">
+      <canvas id="board" width="660" height="484" aria-label="Ember Banner Tactics battlefield grid"></canvas>
+      <div id="turn-order"></div>
+      <div id="action-bar"></div>
+    </div>
+    <aside class="side-panel">
+      <div id="tile-info">Hover a tile to inspect terrain.</div>
+      <div id="unit-panel"></div>
+      <div class="panel-buttons">
+        <button id="auto-btn">▶ Auto-play this unit</button>
+        <button id="help-btn">? Help (H)</button>
+        <button id="mute-btn">🔊 Sound on</button>
+        <button id="resign-btn">Retreat</button>
+      </div>
+      <h3>Battle log</h3>
+      <div id="log"></div>
+      <div class="legend">
+        <h3>Terrain</h3>
+        <p>🌲 Forest +1 def, +20 avoid · ⛰ Mountain +2 def, elevation 2 · Hill elevation 1 ·
+        Fort heals 4/round · River: fliers only · Village: visit for gold · Chest: visit for loot</p>
+        <p>Blue tiles: movement · Red tiles: weapon range · ★ commander · Gold ring: active unit</p>
+      </div>
+    </aside>
+  </div>
+</section>
+
+<div id="end-overlay" class="overlay hidden">
+  <div class="overlay-card">
+    <h2 id="end-title">Victory!</h2>
+    <p id="end-reason"></p>
+    <p id="end-stats"></p>
+    <div id="promotion-choices"></div>
+    <button id="end-continue-btn" class="primary">Return to the campaign map</button>
+    <button id="end-retry-btn">Replay this chapter</button>
+  </div>
+</div>
+
+<div id="help-overlay" class="overlay hidden">
+  <div class="overlay-card">
+    <h2>Field manual</h2>
+    <ul>
+      <li>Units act in initiative order (speed, fastest first). The gold ring marks who acts now.</li>
+      <li>Click a blue tile to move there; red tiles show where the weapon can strike from your reachable tiles.</li>
+      <li>Forecasts list damage, hit %, crit % and every modifier — terrain cover, elevation, triangle, skills.</li>
+      <li>Follow-up attacks land when a unit is 4+ speed faster. Criticals deal triple damage.</li>
+      <li>Objectives: rout all foes, seize the throne (Bannerlord only), defend the gate, escort the envoy, or survive.</li>
+      <li>XP comes from fighting and healing. At level 10 a unit promotes into one of two advanced classes.</li>
+      <li>Keys: arrows/WASD cursor · Enter confirm · Esc cancel · Space wait · H help · M mute.</li>
+    </ul>
+    <button onclick="document.getElementById('help-overlay').classList.add('hidden')">Close</button>
+  </div>
+</div>
+
+<script type="module" src="./src/main.js"></script>
+</body>
+</html>
