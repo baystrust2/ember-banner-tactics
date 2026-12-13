@@ -36,7 +36,7 @@ h2 { color: #ffd97a; } h3 { color: #e8c84a; margin: 10px 0 4px; font-size: 15px;
 
 .battle-layout { display: flex; gap: 16px; align-items: flex-start; }
 .board-wrap { flex: none; }
-#board { border: 3px solid #a8873f; border-radius: 6px; background: #7fae5a; max-width: 62vw; height: auto; cursor: pointer; }
+#board { border: 3px solid #a8873f; border-radius: 6px; background: #7fae5a; width: 800px; max-width: 62vw; height: auto; cursor: pointer; }
 .side-panel { flex: 1; min-width: 300px; background: #211a10; border: 1px solid #5c4a26; border-radius: 8px; padding: 10px 14px; }
 #tile-info { background: #2c2417; border: 1px solid #5c4a26; border-radius: 4px; padding: 5px 9px; font-size: 13px; }
 .panel-buttons { display: flex; gap: 6px; flex-wrap: wrap; margin: 10px 0; }

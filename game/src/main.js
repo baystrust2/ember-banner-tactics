@@ -360,13 +360,16 @@ function stageShot(kind) {
   campaign.unlocked = 9;
   campaign.results = CHAPTERS.slice(0, 6).map(() => ({ victory: true, rounds: 5, kills: 8 }));
   if (kind === 'campaign') { showScreen('campaign'); return; }
-  state = startBattle(campaign, kind === 'victory' ? 0 : 4);
+  state = startBattle(campaign, kind === 'victory' ? 0 : kind === 'range' ? 11 : 4);
   canvas.width = state.map.w * TILE; canvas.height = state.map.h * TILE;
   log = ['The company advances on the keep.'];
   showScreen('battle');
   if (kind === 'victory') {
     for (const u of state.units.filter(u => u.side === 'enemy')) u.hp = 0;
     state.stats.kills = 7;
+    state.round = 6;
+    state.units.filter(u => u.side === 'player').forEach((u, i) => { u.x = 3 + (i % 5); u.y = 1 + i; u.hp = u.maxHp - (i % 3) * 5; });
+    log = ['Alden strikes the final blow.', 'The mill road is ours again.'];
     endBattle({ done: true, victory: true, reason: 'Every foe is routed.' });
     refreshPanels(activeUnit(state));
     return;
@@ -377,20 +380,24 @@ function stageShot(kind) {
   const foes = state.units.filter(u => u.side === 'enemy');
   players.forEach((u, i) => { u.x = Math.min(state.map.w - 3, 4 + (i % 4)); u.y = Math.min(state.map.h - 1, 1 + i); u.hp = u.maxHp - (i % 3) * 4; });
   foes.forEach((u, i) => { u.x = Math.max(6, state.map.w - 3 - (i % 3)); u.y = Math.min(state.map.h - 1, i); u.hp = u.maxHp - (i % 4) * 3; });
-  const cav = players.find(u => u.cls === 'cavalier') || players[0];
+  const cav = kind === 'range'
+    ? (players.find(u => u.cls === 'archer') || players[0])
+    : (players.find(u => u.cls === 'cavalier') || players[0]);
+  if (kind === 'range') cav.weapon = 'longbow';
   cav.x = Math.floor(state.map.w / 2) - 1; cav.y = Math.floor(state.map.h / 2);
-  const foe = foes[0]; foe.x = cav.x + 3; foe.y = cav.y;
+  const foe = kind === 'range' ? foes[0] : (foes.find(u => u.cls === 'spearman') || foes[0]);
+  foe.x = cav.x + 3; foe.y = cav.y;
   state.order = state.units.filter(u => u.hp > 0).sort((a, b) => b.stats.spd - a.stats.spd).map(u => u.id);
   state.turnIndex = state.order.indexOf(cav.id);
   selectUnit(cav);
   cursor = { x: foe.x, y: foe.y };
   hoverPath = pathTo(reach, cav, cav.x + 2, cav.y);
   const ghost = { ...cav, x: cav.x + 2, y: cav.y };
-  const aF = forecast(state.map, state.units, ghost, foe, { movedTiles: 2, started: true });
+  const aF = forecast(state.map, state.units, ghost, foe, { movedTiles: 6, started: true });
   const dF = canCounter(state.map, state.units, ghost, foe) ? forecast(state.map, state.units, foe, ghost, { defending: true }) : null;
   el('unit-panel').innerHTML = forecastHtml(cav, foe, aF, dF) + unitCardHtml(state, cav);
   el('action-bar').innerHTML = '<button>⚔ Attack</button><button>Wait</button><span class="hint">Blue: movement · Red: weapon range · Gold ring: active unit</span>';
-  say(`${cav.name} charges toward ${foe.name}.`);
+  say(kind === 'range' ? `${cav.name} takes aim at ${foe.name} — bows deal triple damage to fliers.` : `${cav.name} charges toward ${foe.name}.`);
   renderTopBar(state); renderTurnOrder(state, cav);
 }
 

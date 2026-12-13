@@ -159,13 +159,22 @@ export function drawBoard(ctx, view) {
     ctx.fillStyle = '#ffe27a'; ctx.font = 'bold 9px system-ui'; ctx.textAlign = 'center';
     ctx.fillText(label, tile.x * TILE + TILE / 2, tile.y * TILE + 11);
   }
-  if (threat) {
-    ctx.fillStyle = 'rgba(226,64,64,.34)';
-    for (const k of threat) { const [x, y] = k.split(',').map(Number); ctx.fillRect(x * TILE + 2, y * TILE + 2, TILE - 4, TILE - 4); }
-  }
   if (reach) {
     ctx.fillStyle = 'rgba(64,140,255,.42)';
     for (const s of reach.stops.values()) ctx.fillRect(s.x * TILE + 2, s.y * TILE + 2, TILE - 4, TILE - 4);
+  }
+  if (threat) {
+    // Attack range drawn over movement so the red danger zone always reads.
+    ctx.fillStyle = 'rgba(226,64,64,.38)';
+    for (const k of threat) {
+      if (reach && reach.stops.has(k)) continue;
+      const [x, y] = k.split(',').map(Number); ctx.fillRect(x * TILE + 2, y * TILE + 2, TILE - 4, TILE - 4);
+    }
+    ctx.strokeStyle = 'rgba(255,90,90,.8)'; ctx.lineWidth = 1.6;
+    for (const k of threat) {
+      if (!reach || !reach.stops.has(k)) continue;
+      const [x, y] = k.split(',').map(Number); ctx.strokeRect(x * TILE + 3.5, y * TILE + 3.5, TILE - 7, TILE - 7);
+    }
   }
   if (path && path.length > 1) {
     ctx.strokeStyle = '#fff'; ctx.lineWidth = 3; ctx.setLineDash([6, 4]);
